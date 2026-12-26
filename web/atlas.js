@@ -11,6 +11,7 @@ function options(id,entries,first){
  for(const [k,v] of entries)frag.append(new Option(v,k));
  el.replaceChildren(frag);el.value=previous;
  if(el.selectedIndex<0)el.selectedIndex=0;
+ delete el.dataset.pending;
 }
 function item(name,n,largest,button=false){
  const el=document.createElement(button?'button':'div'), row=document.createElement('div'),
@@ -76,6 +77,8 @@ function render(){
 }
 async function refresh(){
  stopMotion();pointers.clear();drag=pinch=null;
+ closePickers.forEach(close=>close());
+ $('areaSearch').disabled=$('originSearch').disabled=true;
  const ticket=++seq, q=new URLSearchParams({mode});
  for(const k of ['level','group','status','area','origin'])q.set(k,$(k).value);
 
@@ -89,8 +92,8 @@ async function refresh(){
    [box,features.map(([id,name,path,rect])=>({id,name,rect,path:new Path2D(path)}))]));
   const [result,[box,features]]=await Promise.all([explore(q),cache.get(next)]);
   if(ticket!==seq)return;
-  if(!data||data.level!==q.get('level'))options('area',Object.entries(result.names).sort((a,b)=>a[1].localeCompare(b[1])),'All Canada');
-  if(!data||data.group!==q.get('group'))options('origin',result.choices.map(c=>[c,c]),'All birthplaces');
+  if(!data||data.level!==q.get('level')||$('area').dataset.pending)options('area',Object.entries(result.names).sort((a,b)=>a[1].localeCompare(b[1])),'All Canada');
+  if(!data||data.group!==q.get('group')||$('origin').dataset.pending)options('origin',result.choices.map(c=>[c,c]),'All birthplaces');
   data={...result,names:result.names||data.names,level:q.get('level'),group:q.get('group')};
   const newLayer=mode+next;
   if(layer!==newLayer){zoom=1;dx=dy=0;layer=newLayer}
@@ -113,7 +116,10 @@ async function refresh(){
   cache.delete(next);
   if(ticket===seq)$('message').textContent=e.message+'. Results have not updated. Reset all to retry.';
  }finally{
-  if(ticket===seq){$('busy').textContent='';$('list').inert=false;canvas.style.pointerEvents=''}
+  if(ticket===seq){
+   closePickers.forEach(close=>close());
+   $('areaSearch').disabled=$('originSearch').disabled=!data;
+   $('busy').textContent='';$('list').inert=false;canvas.style.pointerEvents=''}
  }
 }
 function change(target){
@@ -328,4 +334,6 @@ grip.onpointerup=e=>{
  startY=undefined;details.style.transform='';
 };
 grip.onpointercancel=details.onclose=()=>{startY=undefined;details.style.transform=''};
-new ResizeObserver(draw).observe(canvas);refresh();
+const closePickers = [placePicker('area'),placePicker('origin')];
+new ResizeObserver(draw).observe(canvas);
+refresh();

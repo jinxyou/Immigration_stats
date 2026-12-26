@@ -15,8 +15,20 @@
 <button id="resetPhone">Reset all</button></div>
 <div class="filters" id="filters">
 <div class="filter"><label for="status">Population</label><select id="status"><option>Immigrants</option><option value="Total">All residents</option><option>Non-immigrants</option><option>Non-permanent residents</option></select></div>
-<div class="filter"><label for="area">Lives in</label><select id="area"><option value="">All Canada</option></select></div>
-<div class="filter"><label for="origin">Born in</label><select id="origin"><option value="">All birthplaces</option></select></div>
+<div class="filter"><label for="areaSearch">Lives in</label>
+<div class="picker">
+<select hidden id="area"><option value="">All Canada</option></select>
+<input id="areaSearch" role="combobox" aria-autocomplete="list" aria-controls="areaList" aria-expanded="false" autocomplete="off" spellcheck="false" placeholder="All Canada" enterkeyhint="search" disabled>
+<button id="areaClear" hidden aria-label="Clear lives in">&times;</button>
+<div hidden id="areaList" role="listbox" aria-label="Lives in"></div>
+</div></div>
+<div class="filter"><label for="originSearch">Born in</label>
+<div class="picker">
+<select hidden id="origin"><option value="">All birthplaces</option></select>
+<input id="originSearch" role="combobox" aria-autocomplete="list" aria-controls="originList" aria-expanded="false" autocomplete="off" spellcheck="false" placeholder="All birthplaces" enterkeyhint="search" disabled>
+<button id="originClear" hidden aria-label="Clear born in">&times;</button>
+<div hidden id="originList" role="listbox" aria-label="Born in"></div>
+</div></div>
 <button class="mobile primary" id="doneFilters">Show results</button><button id="reset">↺ &nbsp;Reset all</button></div>
 <div role="alert" id="message"></div>
 <section class="panel" id="explorer">
@@ -52,4 +64,4 @@
 <strong id="detailCount"></strong><p class="sub" id="detailShare"></p>
 <div class="actions"><button id="clearDetail">Clear selection</button><button id="openProfile" class="primary">View profile</button></div>
 </dialog>
-<script src="./data.js"></script><script src="./atlas.js"></script></body></html>
+<script src="./data.js"></script><script src="./places.js"></script><script src="./atlas.js"></script></body></html>

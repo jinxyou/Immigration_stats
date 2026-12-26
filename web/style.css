@@ -97,3 +97,16 @@ footer{padding:22px 0 36px}#message{color:#984123}#message:not(:empty){padding-b
  #details .actions{margin-top:20px}
  #details .actions button{flex:1}
 }
+.picker{position:relative}
+.picker input{padding-left:35px;padding-right:40px;text-overflow:ellipsis;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2355696e' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") no-repeat 10px center/17px}
+.picker input::placeholder{color:var(--muted);opacity:1}
+.picker button{position:absolute;right:0;top:0;width:40px;height:41px;color:var(--teal);font-size:22px}
+.picker [role=listbox]{position:absolute;top:calc(100% + 4px);width:100%;z-index:5;max-height:245px;overflow:auto;overscroll-behavior:contain;background:white;border:1px solid var(--line);border-radius:9px;box-shadow:0 8px 22px #102f3626;padding:6px}
+.picker [role=option]{padding:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;cursor:pointer;border-radius:5px}
+.picker small{font-size:11px;text-align:right;flex-shrink:0;max-width:35%}
+.picker [aria-selected=true]{font-weight:700;color:var(--teal)}
+.picker .highlight,.picker [role=option]:hover{background:#e5f4ef}
+@media(max-width:700px){
+ .picker [role=listbox]{position:relative;top:0;margin-top:5px;max-height:190px;box-shadow:none;z-index:auto}
+ .picker button,.picker [role=option]{min-width:44px;min-height:44px}
+}
