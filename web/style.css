@@ -37,3 +37,63 @@ footer{padding:22px 0 36px}#message{color:#984123}#message:not(:empty){padding-b
 @media(min-width:901px){aside{contain:size}}
 @media(max-width:900px){.workspace{grid-template-columns:1fr}aside{border:0;border-top:1px solid var(--line)}#list{flex:none;height:255px}.cards{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr}.summary{align-items:start;flex-direction:column;gap:12px}.numbers{margin:0;text-align:left}}
 @media(max-width:560px){.filters,.cards{grid-template-columns:1fr}.filters{gap:10px;padding:14px 0}.filters #reset{height:26px;justify-self:end}.summary,aside,.toolbar{padding:14px}.edition{font-size:11px}.brand{font-size:17px}.tabs{width:100%}.tabs button{flex:1;padding:7px 4px}#plot{height:310px}.toolbar select{width:100%}.legend{padding:10px}#busy{position:fixed;top:0;right:0;z-index:3;background:#102f36}}
+.mobile{display:none}
+@media(max-width:700px){
+ :root{--nav:calc(65px + env(safe-area-inset-bottom))}
+ body{padding-bottom:var(--nav)}
+ header>div{height:48px;gap:8px}
+ header svg{width:25px}
+ .brand{font-size:17px}
+ .edition{font-size:11px}
+ main{display:flex;flex-direction:column;min-height:calc(100dvh - var(--nav) - 48px)}
+ .mobile{display:flex}
+ .mobile svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ button,#clear{min-height:44px;font-size:14px}
+ select,input,.toolbar select{font-size:16px;min-height:44px;width:100%}
+ .filterBar{justify-content:space-between;color:var(--teal)}
+ .filterBar button{display:flex;align-items:center;gap:7px;padding:0 8px}
+ #toggleFilters[aria-expanded=true]{color:var(--ink)}
+ .filters{grid-template-columns:1fr;gap:10px;padding:6px 0 14px}
+ .filters:not(.open),#reset,.desktopHint{display:none}
+ .primary{background:var(--teal);color:white;border-radius:9px;justify-content:center;align-items:center}
+ #explorer,.workspace,.mapPane{display:flex;flex-direction:column;flex:1;min-width:0}
+ #explorer{margin-bottom:8px}
+ .summary{padding:12px 14px;gap:6px}
+ h1{font-size:20px;letter-spacing:-.4px;overflow-wrap:anywhere}
+ .numbers{display:flex;align-items:center;gap:12px}
+ #big{font-size:27px}
+ #share{font-size:12px;line-height:1.25}
+ .toolbar{padding:8px 10px;gap:7px}
+ .tabs{width:100%;padding:3px}
+ .tabs button{flex:1;padding:4px 2px;line-height:1.2}
+ #plot{flex:1;min-height:260px;height:auto}
+ canvas{position:absolute;inset:0}
+ .zoom{top:8px;left:8px}
+ .zoom button{width:44px;height:44px;font-size:22px}
+ .legend{justify-content:center;gap:5px;padding:8px 4px 3px;font-size:11px}
+ #ramp i{width:clamp(10px,4vw,20px)}
+ .mapHelp{justify-content:center;color:var(--muted);font-size:12px;padding:2px 0 9px}
+ body:not([data-view=rank]) aside,body:not([data-view=profile]) :is(.section,.cards,footer),
+ body[data-view=profile] .workspace,body[data-view=rank] :is(#plot,.legend,.mapHelp){display:none}
+ body[data-view=profile] #explorer,body[data-view=rank] .mapPane{flex:none}
+ .section{margin:10px 0}
+ .cards{grid-template-columns:1fr}
+ aside{padding:8px 14px 12px;gap:6px;flex:1}
+ #list{flex:1;height:auto;min-height:220px;max-height:calc(100dvh - 520px);overscroll-behavior:contain}
+ .entry,.metric{font-size:14px}
+ .entry{padding:12px 4px}
+ #clear:empty{display:none}
+ nav.mobile{position:fixed;bottom:0;inset-inline:0;z-index:4;background:white;border-top:1px solid var(--line);height:var(--nav);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -3px 12px #14363909}
+ nav button{flex:1;display:grid;justify-items:center;align-content:center;gap:3px;color:var(--muted);font-size:12px}
+ nav [aria-current]{color:var(--teal);background:#e5f4ef;box-shadow:inset 0 3px var(--teal)}
+ body:has(dialog[open]){overflow:hidden}
+ #details{margin:auto auto 0;box-sizing:border-box;width:100%;max-width:100%;border:0;border-radius:20px 20px 0 0;padding:0 20px calc(20px + env(safe-area-inset-bottom));color:var(--ink);max-height:85dvh}
+ #details::backdrop{background:#102f3645}
+ #grip{display:grid;place-items:center;height:32px;touch-action:none;cursor:grab}
+ #grip span{width:46px;height:5px;background:#baccc9;border-radius:5px}
+ #detailName{font-size:21px;overflow-wrap:anywhere}
+ #closeDetails{font-size:24px;min-width:44px;border-radius:50%;background:var(--paper)}
+ #detailCount{display:block;color:var(--teal);font-size:32px;margin-top:10px}
+ #details .actions{margin-top:20px}
+ #details .actions button{flex:1}
+}

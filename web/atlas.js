@@ -23,10 +23,17 @@ function profile(id,rows){
  const largest=Math.max(0,...Object.values(rows));
  $(id).replaceChildren(...Object.entries(rows).map(([k,v])=>item(k,v,largest)));
 }
-function choose(k){
- if(!values.has(k))return;
- $(field()).value=k===selection?'':k;
- $('search').value='';refresh();
+async function choose(k,fallback){
+ if(!values.has(k)){
+  if(phone.matches)showDetails(fallback||k,false);
+  return;
+ }
+ const selecting=k!==selection;
+ $(field()).value=selecting?k:'';
+ $('search').value='';
+ if(phone.matches)showPage('map');
+ const updated=await refresh();
+ if(updated&&phone.matches&&selecting&&document.body.dataset.view==='map')showDetails(label(k),true);
 }
 function more(){
  const frag=document.createDocumentFragment();
@@ -93,7 +100,7 @@ async function refresh(){
   if(changed){
    zoom=1;dx=dy=0;
    const feature=shapes.find(f=>f.key===selection);
-   if(feature&&shapes.length>1000){
+   if(feature&&shapes.length>1000&&canvas.clientWidth){
     const [a,b,c,d]=feature.rect,[x,y,X,Y]=bounds;
     const scale=Math.min((canvas.clientWidth-24)/(X-x),(canvas.clientHeight-26)/(Y-y));
     zoom=Math.max(1,Math.min(32,.3*(X-x)/(c-a),.3*(Y-y)/(d-b)));
@@ -101,6 +108,7 @@ async function refresh(){
    }
   }
   render();
+  return true;
  }catch(e){
   cache.delete(next);
   if(ticket===seq)$('message').textContent=e.message+'. Results have not updated. Reset all to retry.';
@@ -122,7 +130,7 @@ $('reset').onclick=()=>{
 };
 for(const color of palette){let s=document.createElement('i');s.style.background=color;$('ramp').append(s)}
 function draw(){
- if(!bounds)return;
+ if(!bounds||!canvas.clientWidth||!canvas.clientHeight)return;
  canvas.style.touchAction=zoom>1?'none':'pan-y';
  const w=canvas.clientWidth,h=canvas.clientHeight,r=devicePixelRatio||1;
  if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){
@@ -262,11 +270,62 @@ canvas.onpointerup=e=>{
    // Wait briefly so a double-click never changes the population filter.
    pendingTap={x:e.clientX,y:e.clientY,timer:setTimeout(()=>{
     pendingTap=null;
-    if(f)choose(f.key);
+    if(f)choose(f.key,f.name);
    },300)};
   }
  }
  drag=null;pinch=null;
 };
 $('plus').onclick=()=>scale(1.6);$('minus').onclick=()=>scale(1/1.6);$('fit').onclick=()=>scale(0);
+const phone=matchMedia('(max-width:700px)');
+const details=$('details');
+function filters(open){
+ $('filters').classList.toggle('open',open);
+ $('toggleFilters').setAttribute('aria-expanded',open);
+ $('toggleFilters').querySelector('span').textContent=open?'Hide filters':'Filters';
+}
+function showPage(page){
+ stopMotion();
+ details.close();
+ filters(false);
+ document.body.dataset.view=page;
+ for(const button of document.querySelectorAll('nav [data-page]')){
+  if(button.dataset.page===page)button.setAttribute('aria-current','page');
+  else button.removeAttribute('aria-current');
+ }
+ window.scrollTo(0,0);
+ if(page==='map')draw();
+}
+for(const button of document.querySelectorAll('nav [data-page]')){
+ button.onclick=()=>showPage(button.dataset.page);
+}
+$('toggleFilters').onclick=()=>filters(!$('filters').classList.contains('open'));
+$('doneFilters').onclick=()=>{filters(false);window.scrollTo(0,0)};
+$('resetPhone').onclick=()=>{showPage('map');$('reset').click()};
+phone.onchange=()=>showPage('map');
+function showDetails(name,available){
+ $('detailName').textContent=name;
+ $('detailContext').textContent=dest()
+  ?text('status')+' \u00b7 '+$('subtitle').textContent
+  :$('title').textContent;
+ $('detailCount').textContent=available?$('big').textContent:'Unavailable';
+ $('detailShare').textContent=available?$('share').textContent:'No reported count for this selection.';
+ $('openProfile').hidden=$('clearDetail').hidden=!available;
+ details.showModal();
+}
+$('openProfile').onclick=()=>showPage('profile');
+$('closeDetails').onclick=()=>details.close();
+$('clearDetail').onclick=()=>{details.close();chooseClear(field())};
+details.onclick=e=>{if(e.target===details&&e.clientY<details.getBoundingClientRect().top)details.close()};
+let startY;
+const grip=$('grip');
+grip.onpointerdown=e=>{startY=e.clientY;grip.setPointerCapture(e.pointerId)};
+grip.onpointermove=e=>{
+ if(startY!==undefined)details.style.transform='translateY('+Math.max(0,e.clientY-startY)+'px)';
+};
+grip.onpointerup=e=>{
+ if(e.clientY-startY>55)details.close();
+ startY=undefined;details.style.transform='';
+};
+grip.onpointercancel=details.onclose=()=>{startY=undefined;details.style.transform=''};
 new ResizeObserver(draw).observe(canvas);refresh();
