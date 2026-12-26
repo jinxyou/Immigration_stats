@@ -1,0 +1,8 @@
+.venv/
+.uv/
+.uv.zip
+__pycache__/
+data/raw/immigration_data/
+data/staging/
+cache-dir/
+assets/dashExtensions_default.js

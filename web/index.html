@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canada • Migration atlas</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="./data/catalog.json" as="fetch" crossorigin>
+<link rel="preload" href="./data/provinces.bin" as="fetch" crossorigin>
+<link rel="preload" href="./data/provinces.json" as="fetch" crossorigin>
+<link rel="preload" href="./data/map-provinces.bin" as="fetch" crossorigin>
+<link rel="stylesheet" href="./style.css"></head><body>
+<header><div><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#91cec4"/><path d="M23 5L19 19 9 27 13 13Z" fill="#a4e3d6"/><path d="M23 5L19 19 13 13Z" fill="#ff9860"/></svg>
+<span class="brand">Migration atlas</span><span role="status" id="busy"></span><span class="edition">Canada &nbsp; / &nbsp; <span class="year"></span> Census</span></div></header>
+<main>
+<div class="filters">
+<div class="filter"><label for="status">Population</label><select id="status"><option>Immigrants</option><option value="Total">All residents</option><option>Non-immigrants</option><option>Non-permanent residents</option></select></div>
+<div class="filter"><label for="area">Lives in</label><select id="area"><option value="">All Canada</option></select></div>
+<div class="filter"><label for="origin">Born in</label><select id="origin"><option value="">All birthplaces</option></select></div>
+<button id="reset">↺ &nbsp;Reset all</button></div>
+<div role="alert" id="message"></div>
+<section class="panel">
+<div class="summary" aria-live="polite"><div><h1 id="title">Immigrants in Canada</h1><p class="sub" id="subtitle"></p></div>
+<div class="numbers"><div id="big">…</div><div class="sub" id="share"></div></div></div>
+<div class="workspace"><div style="min-width:0">
+<div class="toolbar"><div class="tabs"><button id="dest" aria-pressed="true">Where people live</button><button id="originTab" aria-pressed="false">Birthplaces</button></div>
+<select id="level" aria-label="Canadian geography"><option value="provinces">Provinces & territories</option><option value="census_divisions">Census divisions</option><option value="census_subdivisions">Census subdivisions</option></select>
+<select id="group" aria-label="Birthplace grouping" hidden><option value="Country">Countries & territories</option><option value="Region">World regions</option><option value="Continent">Continents</option><option value="Province">Canadian provinces & territories</option></select>
+</div>
+<div id="plot"><canvas id="map" role="img" aria-label="Population by place. All available values are listed in the ranking."></canvas>
+<div id="tip" hidden></div><div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit map">⛶</button></div></div>
+<div class="legend"><strong>People</strong><span>0</span><span id="ramp"></span><span id="max"></span><span> · Grey = unavailable</span><span style="margin-left:auto">Select a shape or a row</span></div>
+</div><aside><div class="row"><h2 id="rankTitle">Destinations</h2><button id="clear"></button></div>
+<p class="sub" id="context"></p><input type="search" id="search" placeholder="Find a place…" aria-label="Search ranked places">
+<div id="list"></div><small id="coverage"></small></aside></div></section>
+<h2 class="section">Population profile</h2><div class="cards">
+<article class="panel"><h2>Age</h2><div id="ages"></div></article>
+<article class="panel"><h2>Gender</h2><div id="genders"></div><h2 style="margin-top:20px">Status across all groups</h2><p class="sub">Same location and birthplace</p><div id="statuses"></div></article>
+<article class="panel"><h2>Period of immigration</h2><p class="sub">Immigrants at this location and birthplace · counts per period</p><div id="periods"></div></article>
+</div>
+<footer>Source · <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810030701">Statistics Canada, <span class="year"></span> Census</a> · People in private households. Canada totals sum provincial and territorial estimates. Rounding and suppression can affect totals. A dash means no available count. Some places have no map shape.</footer>
+</main><script src="./data.js"></script><script src="./atlas.js"></script></body></html>
